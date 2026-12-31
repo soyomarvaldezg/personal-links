@@ -1,0 +1,137 @@
+/*
+  ValdezData mascot styles.
+  Hero slot, the `> o_o` prompt fallback, and the hidden Bloub canvas that
+  swaps in only after the player reports `ready`.
+*/
+
+/* Hero slot: absolute top-right inside the positioned `.container`, so it
+   never pushes or changes the page layout. Matches the 96 / 72 px mount. */
+.vd-bloub-pet {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Native button owns both faces: prompt reactions and Bloub gesture cycles.
+   It covers the slot so it stays clickable and focusable in either state. */
+.vd-bloub-pet .vd-pet {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--vd-mint, #A3F0CE);
+  cursor: pointer;
+  appearance: none;
+}
+
+/* Light-surface variant uses the AA-safe link tone, never Fiber for small text. */
+html:not(.theme-dark) .vd-bloub-pet .vd-pet {
+  color: #05657A;
+}
+
+/* The prompt pet face: CSS chevron plus two text eyes in Source Code Pro. */
+.vd-bloub-pet .vd-pet-face {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-family: "VD Code", "Source Code Pro", monospace;
+  font-size: 34px; /* hero face on desktop; 24px below 700px */
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Draw the prompt chevron with CSS content so it stays part of the type face. */
+.vd-pet-chev::before {
+  content: ">";
+}
+
+.vd-pet-eyes {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.08em;
+}
+
+/* Fixed-width glyph slots keep the face from shifting between reactions. */
+.vd-pet-eye {
+  display: inline-block;
+  width: 0.62em;
+  text-align: center;
+}
+
+.vd-pet-mouth {
+  display: inline-block;
+  width: 0.5em;
+  text-align: center;
+}
+
+/* Idle: > o_o. Blink: > -_-. Happy: > ^_^. Surprised: > O_O. Wink: > ^_o. */
+.vd-pet-eye::before {
+  content: "o";
+}
+
+.vd-pet[data-face="blink"] .vd-pet-eye::before {
+  content: "-";
+}
+
+.vd-pet[data-face="happy"] .vd-pet-eye::before {
+  content: "^";
+}
+
+.vd-pet[data-face="surprised"] .vd-pet-eye::before {
+  content: "O";
+}
+
+.vd-pet[data-face="wink"] .vd-pet-eye--l::before {
+  content: "^";
+}
+
+/* Keep the canvas in layout (visibility, not display:none) so the player's
+   IntersectionObserver sees a box and can report ready. Reveal only then. */
+.vd-bloub-pet__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  visibility: hidden;
+}
+
+.vd-bloub-pet.is-bloub .vd-bloub-pet__canvas {
+  visibility: visible;
+}
+
+/* Hide only the prompt glyphs while Bloub owns the face; the button remains
+   for keyboard focus and click/Enter/Space gestures. */
+.vd-bloub-pet.is-bloub .vd-pet-face {
+  opacity: 0;
+}
+
+@media (max-width: 700px) {
+  .vd-bloub-pet {
+    width: 72px;
+    height: 72px;
+  }
+
+  .vd-bloub-pet .vd-pet-face {
+    font-size: 24px;
+  }
+}
+
+/* Print never shows the decorative mascot. */
+@media print {
+  .vd-bloub-pet {
+    display: none;
+  }
+}
